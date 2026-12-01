@@ -1,0 +1,94 @@
+{
+  "groups": [
+    {
+      "id": "Data & BI",
+      "en": "Data & BI"
+    },
+    {
+      "id": "Pemrograman",
+      "en": "Programming"
+    },
+    {
+      "id": "Sistem & Server",
+      "en": "Systems & Servers"
+    },
+    {
+      "id": "ERP",
+      "en": "ERP"
+    }
+  ],
+  "items": [
+    {
+      "group": 0,
+      "pdf": "membuat-business-intelligence.pdf",
+      "title": {
+        "id": "Membuat Business Intelligence",
+        "en": "Making Business Intelligence"
+      }
+    },
+    {
+      "group": 0,
+      "pdf": "persiapan-data-proses-bisnis.pdf",
+      "title": {
+        "id": "Persiapan Data untuk Proses Bisnis",
+        "en": "Data Preparation for Business Processes"
+      }
+    },
+    {
+      "group": 1,
+      "pdf": "dasar-javascript.pdf",
+      "title": {
+        "id": "Dasar Bahasa Pemrograman JavaScript",
+        "en": "JavaScript Programming Language Fundamentals"
+      }
+    },
+    {
+      "group": 1,
+      "pdf": "pengenalan-cside-dynamics-nav.pdf",
+      "title": {
+        "id": "Pengenalan Pemrograman C/SIDE pada Microsoft Dynamics NAV",
+        "en": "Introduction to C/SIDE Programming in Microsoft Dynamics NAV"
+      }
+    },
+    {
+      "group": 2,
+      "pdf": "linux-server-pemula.pdf",
+      "title": {
+        "id": "Admin Linux Server Tingkat Pemula",
+        "en": "Linux Server Administration, Beginner"
+      }
+    },
+    {
+      "group": 2,
+      "pdf": "linux-server-menengah.pdf",
+      "title": {
+        "id": "Admin Linux Server Tingkat Menengah",
+        "en": "Linux Server Administration, Intermediate"
+      }
+    },
+    {
+      "group": 2,
+      "pdf": "dasar-sistem-operasi-server.pdf",
+      "title": {
+        "id": "Dasar Sistem Operasi untuk Server",
+        "en": "Operating System Fundamentals for Servers"
+      }
+    },
+    {
+      "group": 3,
+      "pdf": "dasar-erp.pdf",
+      "title": {
+        "id": "Dasar Perencanaan Sumber Daya Perusahaan",
+        "en": "Enterprise Resource Planning Fundamentals"
+      }
+    },
+    {
+      "group": 3,
+      "pdf": "dynamics-nav-pemula.pdf",
+      "title": {
+        "id": "Microsoft Dynamics NAV untuk Tingkat Pemula",
+        "en": "Microsoft Dynamics NAV for Beginners"
+      }
+    }
+  ]
+}

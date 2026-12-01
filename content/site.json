@@ -1,0 +1,46 @@
+{
+  "_petunjuk": "Semua teks ditulis dua bahasa: {id: Indonesia, en: English}. Link di dalam teks: [teks](https://alamat). Setelah edit jalankan: python build.py",
+
+  "_identitas": "---------- NAMA, KONTAK, SOSIAL ----------",
+  "name": "Muhammad Rafi Akbar",
+  "role": "Web Designer & Developer",
+  "pitch": {"id": "Saya merancang dan membangun website, dari desain di Figma sampai live.", "en": "I design and build websites, from Figma to live."},
+  "email": "rafiakbar0813@gmail.com",
+  "whatsapp": "6281311394071",
+  "github": "https://github.com/rafiakbar0813",
+  "instagram": "https://instagram.com/raapi.a",
+  "cv": "assets/cv/CV_Rafi_Akbar.pdf",
+
+  "_menu": "---------- MENU (urutan = urutan section di halaman) ----------",
+  "nav": [
+    {"id": "about", "label": {"id": "Tentang", "en": "About"}},
+    {"id": "experience", "label": {"id": "Pengalaman", "en": "Experience"}},
+    {"id": "projects", "label": {"id": "Proyek", "en": "Projects"}},
+    {"id": "certificates", "label": {"id": "Sertifikat", "en": "Certificates"}},
+    {"id": "moments", "label": {"id": "Dokumentasi", "en": "Moments"}},
+    {"id": "contact", "label": {"id": "Kontak", "en": "Contact"}}
+  ],
+
+  "_tentang": "---------- TENTANG SAYA (satu objek = satu paragraf) ----------",
+  "about": [
+    {"id": "Saya Rafi, lulusan S1 Sistem Informasi Universitas Gunadarma (IPK 3,51). Saya merancang dan membangun website, mulai dari riset kebutuhan pengguna dan desain di Figma sampai kode front-end yang rapi, responsif, dan siap online.", "en": "I’m Rafi, an Information Systems graduate from Universitas Gunadarma (GPA 3.51). I design and build websites, from user research and Figma design to clean, responsive front-end code that’s ready to go live."},
+    {"id": "Proyek terbaru saya adalah [tanealombok.com](https://tanealombok.com), website guesthouse dwibahasa di Lombok. Saya menanganinya dari layout, konten, dan foto sampai fitur interaktifnya, dengan skor Lighthouse 100 untuk SEO dan Best Practices.", "en": "My latest project is [tanealombok.com](https://tanealombok.com), a bilingual guesthouse website in Lombok. I handled it from layout, content, and photos to interactive features, and it scores 100 on Lighthouse for SEO and Best Practices."},
+    {"id": "Sebelumnya saya pernah bekerja di administrasi operasional dan sebagai videografer freelance. Sampai sekarang saya masih suka fotografi dan menyunting video.", "en": "Before that I worked in operations administration and as a freelance videographer. I still enjoy photography and video editing."}
+  ],
+
+  "_keahlian": "---------- KEAHLIAN (satu objek = satu kelompok) ----------",
+  "skills_title": {"id": "Keahlian", "en": "Skills"},
+  "skills": [
+    {"title": {"id": "Desain & analisis", "en": "Design & analysis"}, "items": "Figma, Design Thinking, Wireframing, Prototyping, Usability Testing (SUS), User Research"},
+    {"title": {"id": "Web", "en": "Web"}, "items": "HTML, CSS, JavaScript, Responsive Design, GitHub"},
+    {"title": {"id": "Data", "en": "Data"}, "items": "Excel, Power BI, Power Query, Python (Pandas, Scikit-learn), Jupyter"},
+    {"title": {"id": "Sistem & kreatif", "en": "Systems & creative"}, "items": "Dynamics NAV, Linux Server, Video Editing, Fotografi, Inkscape"}
+  ],
+
+  "_teks_lain": "---------- TEKS LAIN ----------",
+  "cv_label": {"id": "Lihat CV", "en": "View CV"},
+  "cv_full_label": {"id": "Lihat CV lengkap", "en": "View full résumé"},
+  "certs_intro": {"id": "Pelatihan di LEPKOM Gunadarma, 2022 – 2025. Klik untuk melihat sertifikatnya.", "en": "Training at LEPKOM Gunadarma, 2022 – 2025. Click to view the certificate."},
+  "contact_text": {"id": "Terbuka untuk pekerjaan penuh waktu, magang, dan proyek website. Kirim pesan, saya balas secepatnya.", "en": "Open to full-time roles, internships, and website projects. Send a message and I’ll reply as soon as I can."},
+  "footer": {"id": "Dibuat dengan HTML, CSS, JavaScript, dan Python. Font: Bricolage Grotesque dan Figtree.", "en": "Built with HTML, CSS, JavaScript, and Python. Type: Bricolage Grotesque and Figtree."}
+}

@@ -1,0 +1,14 @@
+/* ===== WARNA, FONT, UKURAN ===== Ubah di sini untuk mengganti tampilan seluruh web. */
+:root{
+  --bg:#0A2327;        /* latar utama */
+  --surf:#12353A;      /* latar kartu */
+  --sand:#EDE4D0;      /* teks utama / judul */
+  --soft:#C9D6D1;      /* teks paragraf */
+  --mist:#A9BDB8;      /* teks pelengkap */
+  --sun:#F0A35E;       /* warna aksen (tombol, link, highlight) */
+  --line:rgba(237,228,208,.14);
+  --pad:clamp(18px,5vw,48px);   /* jarak kiri-kanan halaman */
+  --r:18px;            /* kebulatan sudut kartu */
+  --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  --body:"Figtree",system-ui,"Segoe UI",sans-serif;
+}

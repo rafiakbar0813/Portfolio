@@ -1,0 +1,57 @@
+[
+  {
+    "date": "2026",
+    "title": "Web Designer & Developer",
+    "org": "tanealombok.com",
+    "org_url": "https://tanealombok.com",
+    "text": {
+      "id": "Merancang dan membangun website guesthouse yang live, responsif, dan dwibahasa (ID/EN). Menyusun konten, navigasi, dan aset visual (halaman kamar, pemesanan WhatsApp, galeri Instagram, peta tertanam), dan menyempurnakan tampilan dari masukan klien.",
+      "en": "Designed and built a live, responsive, bilingual (ID/EN) guesthouse website. Produced content, navigation, and visual assets (room pages, WhatsApp booking, Instagram gallery, embedded map), and refined the design from client feedback."
+    },
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Figma",
+      "GitHub"
+    ],
+    "scores": [
+      "SEO 100",
+      "Best Practices 100",
+      "Accessibility 96",
+      "CLS 0"
+    ],
+    "link": "https://tanealombok.com",
+    "link_label": {
+      "id": "Buka website",
+      "en": "Open website"
+    }
+  },
+  {
+    "date": "Apr – Agu 2022",
+    "title": "After Sales Spare Parts Administrator",
+    "org": "PT Prima Wahana Auto Mobil (Wuling Fatmawati)",
+    "text": {
+      "id": "Mencatat stok spare part masuk dan keluar, memproses permintaan, penjualan, dan pengiriman (invoice, surat jalan, laporan), serta berkoordinasi dengan gudang dan teknisi. Mengelola data komplain dan klaim.",
+      "en": "Recorded incoming and outgoing spare parts, processed requests, sales, and deliveries (invoices, delivery orders, reports), and coordinated with the warehouse and technicians. Managed complaint and claim data."
+    },
+    "tags": [
+      "Administrasi",
+      "Inventaris",
+      "Invoice"
+    ]
+  },
+  {
+    "date": "2021 – 2022",
+    "title": "Videografer Freelance",
+    "org": "3 klien, 8 video",
+    "text": {
+      "id": "Memproduksi video dokumentasi acara, pre-wedding, dan kegiatan sekolah, termasuk konten yang dipublikasikan sekolah Kinderfield, dari persiapan, pengambilan gambar, sampai penyuntingan.",
+      "en": "Produced videos for event documentation, pre-wedding, and school activities, including content published by Kinderfield school, from preparation and filming to editing."
+    },
+    "tags": [
+      "Video Editing",
+      "Fotografi"
+    ]
+  }
+]

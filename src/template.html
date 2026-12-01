@@ -1,0 +1,180 @@
+{#-
+  TEMPLATE HALAMAN
+  Isi teks ada di folder content/ (site.json, experience.json, projects.json, certificates.json).
+  Edit file ini hanya kalau mau mengubah SUSUNAN halaman. Setelah edit: python build.py
+-#}
+
+{#- ===== Potongan yang dipakai berulang ===== -#}
+{# t(x): tampilkan teks dua bahasa {id, en}. Bahasa aktif diatur oleh CSS lewat atribut lang. #}
+{% macro t(x) %}<span lang="id">{{ x.id|rich }}</span><span lang="en">{{ x.en|rich }}</span>{% endmacro %}
+
+{# tags(l): deretan chip, misalnya HTML / CSS / Figma #}
+{% macro tags(l) %}{% if l %}<ul class="tags">{% for x in l %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}{% endmacro %}
+
+{# menu(): link navigasi. Daftarnya diambil dari "nav" di site.json #}
+{% macro menu() %}{% for n in site.nav %}<a href="#{{ n.id }}"><i></i>{{ t(n.label) }}</a>{% endfor %}{% endmacro %}
+
+{# langs(): tombol ID | EN #}
+{% macro langs() %}<div class="langs" role="group" aria-label="Language"><button data-setlang="id">ID</button><button data-setlang="en">EN</button></div>{% endmacro %}
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>{{ site.name }} | {{ site.role }}</title>
+  <meta name="description" content="{{ site.name }}, {{ site.role|lower }}. {{ site.pitch.en }}">
+  <meta property="og:title" content="{{ site.name }} | {{ site.role }}">
+  <meta property="og:description" content="{{ site.pitch.en }}">
+  <meta name="theme-color" content="#0A2327">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  {# Pilih bahasa sebelum halaman tampil (hindari "kedip"): pilihan terakhir pengunjung, kalau belum ada ikut bahasa browser #}
+  <script>try{var l=localStorage.getItem("lang")||((navigator.language||"id").slice(0,2)==="en"?"en":"id");document.documentElement.lang=l}catch(e){}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="skip" href="#content">{{ t({"id": "Lewati ke konten", "en": "Skip to content"}) }}</a>
+
+  {# Menu atas: hanya tampil di tablet / HP #}
+  <div class="topbar">
+    <a class="logo" href="#top" aria-label="Top">R</a>
+    <nav class="menu" aria-label="Menu">{{ menu() }}</nav>
+    {{ langs() }}
+  </div>
+
+  <div class="layout" id="top">
+
+    {# ===== SIDEBAR KIRI: foto, nama, menu, sosial ===== #}
+    <header class="side">
+      <div class="side-in">
+        <div>
+          <div class="avatar"><img src="assets/img/photo.webp" alt="{{ site.name }}" width="720" height="912" decoding="async"></div>
+          <h1>{{ site.name }}</h1>
+          <p class="role">{{ site.role }}</p>
+          <p class="pitch">{{ t(site.pitch) }}</p>
+          <nav class="menu" aria-label="Menu">{{ menu() }}</nav>
+        </div>
+        <div class="side-foot">
+          {{ langs() }}
+          <ul class="soc">
+            <li><a href="mailto:{{ site.email }}">Email</a></li>
+            <li><a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="{{ site.github }}" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main id="content">
+
+      {# ===== TENTANG + KEAHLIAN  (content/site.json: about, skills) ===== #}
+      <section id="about">
+        <h2 class="h">{{ t(site.nav[0].label) }}</h2>
+        {% for p in site.about %}<p>{{ t(p) }}</p>
+        {% endfor %}
+        <h3 class="skills-h">{{ t(site.skills_title) }}</h3>
+        <dl class="skills">
+          {% for s in site.skills %}<div><dt>{{ t(s.title) }}</dt><dd>{{ s['items'] }}</dd></div>
+          {% endfor %}
+        </dl>
+      </section>
+
+      {# ===== PENGALAMAN  (content/experience.json) ===== #}
+      <section id="experience">
+        <h2 class="h">{{ t(site.nav[1].label) }}</h2>
+        <ol class="stack">
+          {% for e in experience %}
+          <li class="card">
+            <div class="row"><h3>{{ e.title }}</h3><p class="date">{{ e.date }}</p></div>
+            <p class="org">{% if e.org_url %}<a href="{{ e.org_url }}" target="_blank" rel="noopener">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}</p>
+            <p class="txt">{{ t(e.text) }}</p>
+            {% if e.scores %}<p class="scores">{% for s in e.scores %}<span>{{ s }}</span>{% endfor %}</p>{% endif %}
+            {{ tags(e.tags) }}
+            {% if e.link %}<a class="go" href="{{ e.link }}" target="_blank" rel="noopener">{{ t(e.link_label) }} ↗</a>{% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+        {# CV dibuka di tab baru (preview). Kalau mau langsung terunduh, ganti target="_blank" rel="noopener" dengan: download #}
+        <p class="more"><a href="{{ site.cv }}" target="_blank" rel="noopener">{{ t(site.cv_full_label) }} ↗</a></p>
+      </section>
+
+      {# ===== PROYEK  (content/projects.json) ===== #}
+      <section id="projects">
+        <h2 class="h">{{ t(site.nav[2].label) }}</h2>
+        <ul class="pgrid">
+          {% for p in projects %}
+          <li class="card{% if p.featured %} feat{% endif %}">
+            <h3>{{ p.title }}</h3>
+            <p class="txt">{{ t(p.text) }}</p>
+            {{ tags(p.tags) }}
+            {% if p.link %}<a class="go" href="{{ p.link }}" target="_blank" rel="noopener">{{ t(p.link_label) }} ↗</a>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      {# ===== SERTIFIKAT  (content/certificates.json) ===== #}
+      <section id="certificates">
+        <h2 class="h">{{ t(site.nav[3].label) }}</h2>
+        <p class="sub">{{ t(site.certs_intro) }}</p>
+        <div class="chips" role="group" aria-label="Filter">
+          <button class="chip on" data-f="all">{{ t({"id": "Semua", "en": "All"}) }}</button>
+          {% for g in certs.groups %}<button class="chip" data-f="{{ loop.index0 }}">{{ t(g) }}</button>
+          {% endfor %}
+        </div>
+        <ul class="cgrid">
+          {% for c in certs['items'] %}
+          <li data-g="{{ c.group }}">
+            <button class="cert" data-src="{{ c.large }}" data-pdf="{{ c.pdf_path }}" data-cap="{{ c.title.id }}" data-capen="{{ c.title.en }}">
+              <img src="{{ c.thumb }}" alt="" width="{{ c.w }}" height="{{ c.h }}" loading="lazy" decoding="async">
+              <span class="ct"><small>{{ t(certs.groups[c.group]) }}</small>{{ t(c.title) }}</span>
+            </button>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      {# ===== DOKUMENTASI / GALERI  (foto otomatis dari assets/gallery/) ===== #}
+      <section id="moments">
+        <h2 class="h">{{ t(site.nav[4].label) }}</h2>
+        <ul class="gal">
+          {% for g in gallery %}
+          <li><button class="g" data-src="{{ g.src }}"><img src="{{ g.thumb }}" alt="Foto dokumentasi / Documentation photo" loading="lazy" decoding="async" width="{{ g.w }}" height="{{ g.h }}"></button></li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      {# ===== KONTAK  (content/site.json: contact_text, email, whatsapp, cv) ===== #}
+      <section id="contact">
+        <h2 class="h">{{ t(site.nav[5].label) }}</h2>
+        <p class="big">{{ t(site.contact_text) }}</p>
+        <div class="actions">
+          <a class="btn btn-p" href="mailto:{{ site.email }}">{{ site.email }}</a>
+          <a class="btn btn-s" href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-s" href="{{ site.cv }}" target="_blank" rel="noopener">{{ t(site.cv_label) }}</a>
+        </div>
+        <footer>{{ t(site.footer) }}</footer>
+      </section>
+
+    </main>
+  </div>
+
+  {# Jendela pop-up untuk foto galeri dan sertifikat #}
+  <dialog class="lb">
+    <button class="lb-x" aria-label="Close">×</button>
+    <img alt="">
+    <div class="lb-cap"><a class="btn btn-p" target="_blank" rel="noopener">{{ t({"id": "Buka PDF", "en": "Open PDF"}) }} ↗</a></div>
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

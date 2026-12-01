@@ -1,0 +1,54 @@
+[
+  {
+    "title": "Smart Report",
+    "featured": true,
+    "text": {
+      "id": "Prototype aplikasi pelayanan administrasi RT: pengajuan layanan, tanda tangan digital, riwayat, notifikasi, dan pengumuman. Dari riset pengguna, user flow, dan wireframe sampai prototype interaktif.",
+      "en": "Prototype of an RT (neighborhood) administration app: service requests, digital signatures, history, notifications, and announcements. From user research, user flow, and wireframes to an interactive prototype."
+    },
+    "tags": [
+      "Figma",
+      "Design Thinking",
+      "SUS"
+    ],
+    "link": "https://www.figma.com/proto/IQVdGlJzBhiOtT8nVW76Dq/Smart-Report?node-id=1-306&starting-point-node-id=1%3A488&t=g5lwCfDsilFf2eNf-1",
+    "link_label": {
+      "id": "Lihat prototype",
+      "en": "View prototype"
+    }
+  },
+  {
+    "title": "Video Editing",
+    "text": {
+      "id": "Hasil penyuntingan video untuk dokumentasi dan konten kreatif, dengan fokus pada visual storytelling.",
+      "en": "Edited videos for documentation and creative content, focused on visual storytelling."
+    },
+    "tags": [
+      "Video Editing",
+      "Storytelling"
+    ],
+    "link": "https://drive.google.com/drive/folders/1wPVHHa65Vh-MD6PcJm6P6HAaGtd7m_Tw?usp=sharing",
+    "link_label": {
+      "id": "Lihat video",
+      "en": "Watch videos"
+    }
+  },
+  {
+    "title": "Website Portofolio",
+    "text": {
+      "id": "Website yang sedang Anda lihat: HTML, CSS, JavaScript, dan Python untuk proses build-nya. Responsif, dalam bahasa Indonesia dan Inggris.",
+      "en": "The site you are viewing: HTML, CSS, JavaScript, and Python for its build step. Responsive, in Indonesian and English."
+    },
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Python"
+    ],
+    "link": "https://github.com/rafiakbar0813/Raafi_a",
+    "link_label": {
+      "id": "Lihat kode",
+      "en": "View source"
+    }
+  }
+]
